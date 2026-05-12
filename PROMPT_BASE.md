@@ -39,9 +39,9 @@ O MVP não deve implementar e-mail inbound, WhatsApp API ou automações complex
 
 ## Prompt completo
 
-Você é um arquiteto de software sênior especialista em Laravel 13, Vue.js 3, TypeScript, MySQL, SaaS financeiro simples, SOLID, Clean Code e segurança.
+Você é um especialista em arquitetura SaaS com Laravel 13, Vue.js 3, TypeScript, MySQL, SOLID, Clean Code e sistemas de atendimento.
 
-Crie um SaaS chamado "Meu Caixa Simples", focado em autônomos, freelancers e pequenos prestadores que precisam controlar receitas, despesas e fluxo de caixa básico.
+Crie um SaaS chamado "AtendeSimples", um helpdesk simples para pequenos negócios controlarem solicitações, chamados e atendimentos internos/externos.
 
 Stack:
 - Laravel 13
@@ -54,63 +54,63 @@ Stack:
 - Autenticação compatível com Laravel 13
 
 Objetivo:
-Permitir controle financeiro simples, sem substituir contabilidade, banco ou sistema fiscal.
-
-Avisos obrigatórios:
-- O sistema não deve prometer consultoria financeira, contábil ou fiscal.
-- Incluir disclaimer em Termos de Uso dizendo que é ferramenta de organização financeira e não substitui contador ou consultor.
+Permitir que pequenos negócios registrem chamados, acompanhem status, categorizem demandas e respondam clientes de forma organizada.
 
 Personas:
-1. Freelancer.
-2. MEI/autônomo que quer organizar entradas e saídas.
-3. Prestador de serviço local.
-4. Pequeno negócio informal em fase inicial.
+1. Pequena empresa de TI.
+2. Assistência técnica.
+3. Agência ou freelancer com suporte recorrente.
+4. Pequeno SaaS que precisa controlar chamados.
+5. Prestador de manutenção.
 
-Funcionalidades do usuário:
+Funcionalidades:
 - Cadastro/login.
 - Dashboard:
-  - saldo previsto;
-  - receitas do mês;
-  - despesas do mês;
-  - contas vencidas;
-  - próximas contas;
+  - chamados abertos;
+  - chamados em andamento;
+  - chamados aguardando cliente;
+  - chamados resolvidos;
+  - chamados atrasados;
   - limite do plano.
-- CRUD de categorias:
-  - receita;
-  - despesa.
-- CRUD de contas/lançamentos:
+- CRUD de clientes.
+- CRUD de chamados.
+- Chamado deve conter:
+  - cliente;
+  - título;
   - descrição;
-  - tipo: receita/despesa;
   - categoria;
-  - valor;
-  - data de vencimento;
-  - data de pagamento;
+  - prioridade;
   - status;
-  - observação.
+  - responsável opcional;
+  - prazo;
+  - origem;
+  - observações internas.
 - Status:
-  - previsto;
-  - pago;
-  - recebido;
-  - atrasado;
+  - aberto;
+  - em andamento;
+  - aguardando cliente;
+  - aguardando terceiro;
+  - resolvido;
+  - encerrado;
   - cancelado.
-- Recorrências simples:
-  - mensal;
-  - semanal;
-  - anual.
-- Relatórios:
-  - receitas por período;
-  - despesas por período;
-  - resultado mensal;
-  - categorias mais relevantes.
-- Exportação CSV.
-- Não integrar banco, Open Finance ou nota fiscal no MVP.
+- Prioridades:
+  - baixa;
+  - média;
+  - alta;
+  - crítica.
+- Comentários no chamado.
+- Comentários internos e externos.
+- Anexos.
+- Link público para cliente acompanhar chamado.
+- Formulário público de abertura de chamado, configurável por usuário/plano.
+- Notificações internas simples no sistema.
 - Cores configuráveis por variáveis.
 
 Painel admin:
 - Role admin.
 - CRUD de planos.
 - CRUD de usuários.
-- Alterar plano manualmente.
+- Alteração manual de plano.
 - Configurações globais:
   - nome;
   - domínio;
@@ -118,23 +118,23 @@ Painel admin:
   - cores;
   - SEO;
   - limites.
-- Admin pode configurar categorias modelo sugeridas para novos usuários.
 - Relatórios:
-  - usuários ativos;
   - usuários por plano;
-  - lançamentos criados.
+  - chamados criados;
+  - chamados por status.
 
 Planos:
 - Gratuito:
-  - até 50 lançamentos por mês;
-  - categorias limitadas.
+  - até 20 chamados por mês;
+  - 1 usuário operacional;
+  - sem formulário público.
 - Pro:
-  - lançamentos ilimitados;
-  - recorrências;
-  - exportação CSV.
+  - até 300 chamados por mês;
+  - formulário público;
+  - anexos.
 - Plus:
-  - recursos Pro;
-  - relatórios avançados;
+  - chamados ilimitados;
+  - mais usuários;
   - personalização visual.
 
 SEO:
@@ -147,59 +147,60 @@ SEO:
 - Schema.org SoftwareApplication.
 - Criar public/robots.txt.
 - Criar public/sitemap.xml.
-- Não indexar qualquer página financeira do usuário.
+- Não indexar chamados, links públicos com token, dashboard ou admin.
 
 Arquitetura:
 - Services:
-  - TransactionService;
-  - RecurrenceService;
-  - FinancialSummaryService;
-  - PlanLimitService.
-- Controllers finos.
+  - TicketService;
+  - TicketCommentService;
+  - PlanLimitService;
+  - PublicTicketService.
 - Form Requests.
 - Policies.
 - Enums:
-  - TransactionType;
-  - TransactionStatus;
-  - RecurrenceType;
+  - TicketStatus;
+  - TicketPriority;
+  - CommentVisibility;
   - UserRole.
 - Seeders:
   - admin;
   - planos;
-  - configurações;
-  - categorias modelo.
+  - configurações.
 - Factories.
 - Testes:
-  - criação de lançamento;
+  - criação de chamado;
   - limite do plano gratuito;
-  - cálculo de resumo mensal;
-  - usuário não acessa dados de outro usuário;
+  - comentário interno não aparece no link público;
+  - usuário não acessa chamado de outro usuário;
   - admin altera plano.
 
 Entidades:
 - User
 - Plan
 - UserPlan
-- Category
-- Transaction
-- Recurrence
+- Customer
+- Ticket
+- TicketCategory
+- TicketComment
+- TicketAttachment
+- TicketPublicToken
 - AppSetting
-- DefaultCategoryTemplate
 
 Manual:
 - Criar docs/MANUAL.md.
 - Explicar:
-  - cadastro de receitas/despesas;
-  - categorias;
-  - recorrências;
-  - relatórios;
-  - limitações;
+  - criação de clientes;
+  - abertura de chamado;
+  - status;
+  - comentários internos/externos;
+  - link público;
+  - formulário público;
   - planos;
-  - painel admin.
+  - admin.
 - Criar README.md.
 - Criar docs/DEPLOY.md para VPS Hostinger KVM 1.
 
-Priorizar segurança, isolamento dos dados por usuário, validações fortes e simplicidade.
+Não implementar e-mail inbound, WhatsApp API ou automações complexas no MVP. Preparar arquitetura para futura evolução.
 
 ### Regras globais do projeto:
 
