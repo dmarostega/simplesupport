@@ -1,41 +1,94 @@
-# Manual do Proposta Fácil
+# Manual — SimpleSupport
 
 ## Visão geral
 
-O Proposta Fácil ajuda profissionais autônomos e pequenos negócios a criar propostas comerciais, controlar status e enviar um link público para o cliente aprovar ou recusar.
+O SimpleSupport é um sistema de helpdesk simples para controle de chamados, clientes, comentários e acompanhamento de atendimentos.
 
-## Como cadastrar clientes
+## Clientes
 
-1. Acesse a área autenticada.
-2. Abra `Clientes`.
-3. Informe nome, e-mail, telefone, documento, endereço e observações.
-4. Salve. Clientes ficam isolados por usuário.
+Nesta área será possível cadastrar e gerenciar clientes.
 
-## Como criar propostas
+## Categorias de chamados
 
-1. Abra `Propostas` e selecione um cliente.
-2. Defina título, descrição, validade, observações e condições comerciais.
-3. Adicione itens com descrição, quantidade e valor unitário.
-4. Opcionalmente informe desconto.
-5. O sistema calcula subtotal e total e valida o limite do plano.
+As categorias ajudam a organizar os tipos de chamados.
 
-## Como enviar link público
+Exemplos:
 
-Ao criar a proposta, o sistema gera um token público seguro. Envie a URL `/p/{token}` ao cliente. O cliente não precisa de login para visualizar, aprovar ou recusar.
+- Suporte técnico
+- Financeiro
+- Dúvida
+- Bug
+- Solicitação
+- Manutenção
+- Outro
 
-## Como funcionam os planos
+## Chamados
 
-- **Gratuito**: até 3 propostas por mês, sem logo personalizada.
-- **Pro**: até 50 propostas por mês e PDF.
-- **Plus**: propostas ilimitadas, PDF e logo personalizada.
+Nesta área será possível criar e acompanhar chamados.
 
-Pagamentos não estão implementados no MVP. O plano é alterado manualmente pelo admin.
+Cada chamado poderá conter:
 
-## Como o admin gerencia usuários e planos
+- Cliente
+- Título
+- Descrição
+- Categoria
+- Prioridade
+- Status
+- Responsável opcional
+- Prazo
+- Origem
+- Observações internas
 
-A área `/admin` exige role `admin`. O admin pode:
+## Status do chamado
 
-- Criar, editar e desativar planos.
-- Listar usuários, ativar/desativar e alterar plano manualmente.
-- Atualizar configurações globais do aplicativo.
-- Consultar relatório básico de usuários, usuários por plano, propostas criadas e aprovadas.
+Status previstos:
+
+- Aberto
+- Em andamento
+- Aguardando cliente
+- Aguardando terceiro
+- Resolvido
+- Encerrado
+- Cancelado
+
+## Prioridades
+
+Prioridades previstas:
+
+- Baixa
+- Média
+- Alta
+- Crítica
+
+## Comentários
+
+O sistema poderá permitir comentários no chamado.
+
+Tipos previstos:
+
+- Comentário interno
+- Comentário visível ao cliente
+
+## Anexos
+
+O sistema poderá permitir anexos relacionados ao chamado.
+
+## Link público
+
+O sistema poderá disponibilizar um link público para que o cliente acompanhe o status do chamado.
+
+## Formulário público
+
+O sistema poderá disponibilizar um formulário público para abertura de chamados, conforme disponibilidade do plano.
+
+## Planos
+
+O sistema terá plano gratuito e planos pagos configuráveis pelo painel admin.
+
+## Painel admin
+
+O admin poderá gerenciar usuários, planos e configurações globais do sistema.
+
+## Observação
+
+Este manual será atualizado conforme o desenvolvimento evoluir.
